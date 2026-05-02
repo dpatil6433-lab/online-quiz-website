@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Online Quiz Platform</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-brain"></i> QuizMaster
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#quizzes" class="nav-link">Quizzes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#results" class="nav-link">Results</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to QuizMaster</h1>
+            <p>Test Your Knowledge, Improve Your Skills</p>
+            <button class="btn btn-primary" onclick="document.getElementById('quizzes').scrollIntoView({behavior: 'smooth'})">
+                Start a Quiz
+            </button>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quizzes" class="quizzes-section">
+        <div class="container">
+            <h2>Select a Quiz</h2>
+            <div class="quiz-categories">
+                <div class="quiz-card" onclick="startQuiz('general')">
+                    <i class="fas fa-book"></i>
+                    <h3>General Knowledge</h3>
+                    <p>Test your general knowledge across various topics</p>
+                    <span class="difficulty">Beginner</span>
+                </div>
+                <div class="quiz-card" onclick="startQuiz('science')">
+                    <i class="fas fa-microscope"></i>
+                    <h3>Science</h3>
+                    <p>Explore the wonders of science and nature</p>
+                    <span class="difficulty">Intermediate</span>
+                </div>
+                <div class="quiz-card" onclick="startQuiz('history')">
+                    <i class="fas fa-landmark"></i>
+                    <h3>History</h3>
+                    <p>Journey through historical events and facts</p>
+                    <span class="difficulty">Intermediate</span>
+                </div>
+                <div class="quiz-card" onclick="startQuiz('geography')">
+                    <i class="fas fa-globe"></i>
+                    <h3>Geography</h3>
+                    <p>Discover countries, capitals, and landmarks</p>
+                    <span class="difficulty">Beginner</span>
+                </div>
+                <div class="quiz-card" onclick="startQuiz('technology')">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Technology</h3>
+                    <p>Test your tech knowledge and understanding</p>
+                    <span class="difficulty">Advanced</span>
+                </div>
+                <div class="quiz-card" onclick="startQuiz('sports')">
+                    <i class="fas fa-basketball"></i>
+                    <h3>Sports</h3>
+                    <p>Challenge yourself with sports trivia</p>
+                    <span class="difficulty">Beginner</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Container -->
+    <section id="quiz-container" class="quiz-container hidden">
+        <div class="quiz-content">
+            <div class="quiz-header">
+                <h2 id="quiz-title">Quiz</h2>
+                <div class="quiz-stats">
+                    <span>Question <span id="current-question">1</span>/<span id="total-questions">10</span></span>
+                    <div class="progress-bar">
+                        <div id="progress" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-body">
+                <h3 id="question-text"></h3>
+                <div id="options-container" class="options-container"></div>
+            </div>
+
+            <div class="quiz-footer">
+                <button class="btn btn-secondary" onclick="backToHome()">Exit Quiz</button>
+                <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Next</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="results-section hidden">
+        <div class="container">
+            <div class="results-card">
+                <h2>Quiz Completed!</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="final-score">0</span>%
+                    </div>
+                </div>
+                <div class="results-details">
+                    <p>Category: <strong id="result-category">-</strong></p>
+                    <p>Correct Answers: <strong id="correct-count">0</strong>/<strong id="total-count">10</strong></p>
+                    <p>Time Taken: <strong id="time-taken">0</strong>s</p>
+                </div>
+                <div class="results-feedback" id="results-feedback"></div>
+                <div class="results-actions">
+                    <button class="btn btn-primary" onclick="retakeQuiz()">Retake Quiz</button>
+                    <button class="btn btn-secondary" onclick="backToHome()">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About QuizMaster</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>QuizMaster is a comprehensive online quiz platform designed to help learners test and improve their knowledge across various subjects. Our platform offers interactive quizzes, instant feedback, and detailed performance analytics.</p>
+                    <h3>Why Choose QuizMaster?</h3>
+                    <ul>
+                        <li>✓ Wide variety of quiz categories</li>
+                        <li>✓ Instant results and feedback</li>
+                        <li>✓ User-friendly interface</li>
+                        <li>✓ Progress tracking</li>
+                        <li>✓ Multiple difficulty levels</li>
+                        <li>✓ Completely free and accessible</li>
+                    </ul>
+                </div>
+                <div class="about-stats">
+                    <div class="stat">
+                        <h4>6+</h4>
+                        <p>Quiz Categories</p>
+                    </div>
+                    <div class="stat">
+                        <h4>60+</h4>
+                        <p>Questions</p>
+                    </div>
+                    <div class="stat">
+                        <h4>100%</h4>
+                        <p>Free</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <form class="contact-form" onsubmit="sendMessage(event)">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+            <div id="form-message" class="form-message"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>QuizMaster</h4>
+                    <p>Empowering learners worldwide</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#quizzes">Quizzes</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 QuizMaster. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
